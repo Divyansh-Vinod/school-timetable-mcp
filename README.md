@@ -89,7 +89,7 @@ Or call it from the Inspector:
 npx @modelcontextprotocol/inspector --cli http://127.0.0.1:3000/mcp --header "Authorization: Bearer $MCP_API_KEY" --method tools/list
 ```
 
-To serve it on the internet, put it behind HTTPS, since the key travels in a header. Under the default `HOST`, a reverse proxy on the same machine that forwards the public `Host` header (such as nginx's `proxy_set_header Host $host`) gets `403` from the Host check. Either set `HOST` to a non-loopback address, which turns the Host check off and leaves the API key as the guard, or have the proxy send `Host: localhost`.
+To serve it on the internet, put it behind HTTPS, since the key travels in a header. Under the default `HOST`, a reverse proxy on the same machine that forwards the public `Host` header (such as nginx's `proxy_set_header Host $host`) gets `403` from the Host check. Have the proxy send `Host: localhost`, which keeps the check. Setting `HOST` to a non-loopback address also works, but it turns the Host check off and serves plain HTTP on that interface, so firewall the port to the proxy.
 
 ## Tests
 

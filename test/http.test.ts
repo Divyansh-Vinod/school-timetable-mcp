@@ -165,11 +165,11 @@ test('the HTTP entry point refuses to start without an MCP_API_KEY of at least 3
   }
 });
 
-test('the HTTP entry point starts with a 32-character MCP_API_KEY, on 127.0.0.1 when HOST is empty', { timeout: 10_000 }, async () => {
+test('the HTTP entry point starts with a 32-character MCP_API_KEY, on 127.0.0.1 when HOST is empty', { timeout: 10_000 }, async (t) => {
   const child = spawn(process.execPath, [HTTP_ENTRY_PATH], {
     env: { ...process.env, MCP_API_KEY: 'k'.repeat(32), HOST: '', PORT: '0' },
   });
+  t.after(() => child.kill());
   const [output] = await Promise.race([once(child.stdout, 'data'), once(child, 'exit')]);
-  child.kill();
   assert.match(String(output), /listening on http:\/\/127\.0\.0\.1:/);
 });

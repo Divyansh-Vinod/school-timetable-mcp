@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import type { Day, Lesson, School } from '../src/school.ts';
 import { findFreeTeachers, getTimetable, listClasses } from '../src/timetable.ts';
 
-const weekOf = (lessons: Lesson[]): Record<Day, Lesson[]> => ({
+const weekOf = (lessons: Lesson[], fridayLessons: Lesson[]): Record<Day, Lesson[]> => ({
   monday: lessons,
   tuesday: lessons,
   wednesday: lessons,
   thursday: lessons,
-  friday: lessons,
+  friday: fridayLessons,
 });
 
 const maths = { subject: 'Maths', teacherId: 'T1' };
@@ -22,8 +22,8 @@ const fixture: School = {
     { id: 'T3', name: 'Cy Science', subject: 'Science' },
   ],
   classes: [
-    { id: '1A', timetable: weekOf([maths, english]) },
-    { id: '1B', timetable: weekOf([english, science]) },
+    { id: '1A', timetable: weekOf([maths, english], [english, maths]) },
+    { id: '1B', timetable: weekOf([english, science], [science, english]) },
   ],
 };
 
@@ -43,6 +43,14 @@ test('getTimetable returns numbered periods with teacher names', () => {
   });
 });
 
+test('getTimetable reads the requested day', () => {
+  const result = getTimetable(fixture, '1A', 'friday');
+  assert.deepEqual(result.isFound && result.periods, [
+    { period: 1, subject: 'English', teacherId: 'T2', teacherName: 'Ben English' },
+    { period: 2, subject: 'Maths', teacherId: 'T1', teacherName: 'Ada Maths' },
+  ]);
+});
+
 test('getTimetable trims and upper-cases the class id', () => {
   const result = getTimetable(fixture, ' 1b ', 'monday');
   assert.equal(result.isFound, true);
@@ -60,7 +68,13 @@ test('findFreeTeachers returns teachers with no lesson in that slot', () => {
   assert.deepEqual(findFreeTeachers(fixture, 'monday', 1), [
     { id: 'T3', name: 'Cy Science', subject: 'Science' },
   ]);
-  assert.deepEqual(findFreeTeachers(fixture, 'friday', 2), [
+  assert.deepEqual(findFreeTeachers(fixture, 'monday', 2), [
+    { id: 'T1', name: 'Ada Maths', subject: 'Maths' },
+  ]);
+});
+
+test('findFreeTeachers reads the requested day', () => {
+  assert.deepEqual(findFreeTeachers(fixture, 'friday', 1), [
     { id: 'T1', name: 'Ada Maths', subject: 'Maths' },
   ]);
 });

@@ -1,0 +1,29 @@
+{
+  "name": "school-timetable-mcp",
+  "version": "1.0.0",
+  "description": "An MCP server that lets Claude answer questions about a made-up school timetable.",
+  "license": "MIT",
+  "author": "Divyansh Vinod",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "start:stdio": "node dist/stdio.js",
+    "start:http": "node dist/http.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}

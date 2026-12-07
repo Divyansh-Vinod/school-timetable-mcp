@@ -61,10 +61,13 @@ test('the right key gets 200, with the auth scheme in any case', async () => {
   }
 });
 
+const unauthorizedBody = { jsonrpc: '2.0', error: { code: -32000, message: 'Missing or invalid API key.' }, id: null };
+
 test('a missing, malformed or wrong key gets 401 with WWW-Authenticate: Bearer', async () => {
   const cases: Record<string, Record<string, string>> = {
     missing: {},
     'no scheme': { Authorization: API_KEY },
+    'wrong scheme': { Authorization: `Token Bearer ${API_KEY}` },
     'wrong key': { Authorization: 'Bearer wrong-key' },
     'key prefix': { Authorization: `Bearer ${API_KEY.slice(0, -1)}` },
   };
@@ -72,16 +75,29 @@ test('a missing, malformed or wrong key gets 401 with WWW-Authenticate: Bearer',
     const response = await postInitialize(headers);
     assert.equal(response.status, 401, name);
     assert.equal(response.headers.get('www-authenticate'), 'Bearer', name);
-    await response.body?.cancel();
+    assert.deepEqual(await response.json(), unauthorizedBody, name);
   }
 });
 
-test('GET and DELETE on /mcp get 405', async () => {
+test('GET and DELETE on /mcp without a key get 401', async () => {
+  for (const method of ['GET', 'DELETE']) {
+    const response = await fetch(mcpUrl, { method });
+    assert.equal(response.status, 401, method);
+    assert.equal(response.headers.get('www-authenticate'), 'Bearer', method);
+    assert.deepEqual(await response.json(), unauthorizedBody, method);
+  }
+});
+
+test('GET and DELETE on /mcp with the right key get 405', async () => {
   for (const method of ['GET', 'DELETE']) {
     const response = await fetch(mcpUrl, { method, headers: { Authorization: `Bearer ${API_KEY}` } });
     assert.equal(response.status, 405, method);
     assert.equal(response.headers.get('allow'), 'POST', method);
-    await response.body?.cancel();
+    assert.deepEqual(
+      await response.json(),
+      { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null },
+      method,
+    );
   }
 });
 

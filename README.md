@@ -60,7 +60,7 @@ Or to Claude Desktop, in `claude_desktop_config.json`, then restart Claude Deskt
 
 ## Run it remotely (HTTP)
 
-The HTTP endpoint is a stateless Streamable HTTP endpoint at `POST /mcp`: each request gets a fresh server and transport, so it scales horizontally with no session store. `GET` and `DELETE` on `/mcp` answer 405.
+The HTTP endpoint is a stateless Streamable HTTP endpoint at `POST /mcp`: each request gets a fresh server and transport, so it scales horizontally with no session store. With a valid key, `GET` and `DELETE` on `/mcp` answer 405.
 
 Every request must send `Authorization: Bearer <key>`, where the key matches the `MCP_API_KEY` environment variable. A missing or wrong key gets `401` with `WWW-Authenticate: Bearer`. The body is read before the key is checked, so a malformed body gets a JSON-RPC parse error (`400`) and a body over 100 KB gets `413`, with or without a key. The server compares the key in constant time and refuses to start without `MCP_API_KEY`.
 

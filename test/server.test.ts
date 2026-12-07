@@ -31,6 +31,16 @@ test('lists exactly the three read-only tools with input and output schemas', as
   }
   const getTimetableTool = tools.find((tool) => tool.name === 'get_timetable');
   assert.deepEqual(getTimetableTool?.inputSchema.required, ['classId', 'day']);
+  const findFreeTeachersTool = tools.find((tool) => tool.name === 'find_free_teachers');
+  assert.deepEqual(findFreeTeachersTool?.inputSchema.required, ['day', 'period']);
+});
+
+test('output schemas declare period as an integer', async () => {
+  const { tools } = await client.listTools();
+  const outputPropertiesOf = (name: string) =>
+    tools.find((tool) => tool.name === name)?.outputSchema?.properties as Record<string, any>;
+  assert.equal(outputPropertiesOf('find_free_teachers').period.type, 'integer');
+  assert.equal(outputPropertiesOf('get_timetable').periods.items.properties.period.type, 'integer');
 });
 
 test('list_classes returns the class ids as structured content and text', async () => {
@@ -68,6 +78,14 @@ test('an unknown class is a tool error listing the valid classes', async () => {
   assert.equal(result.structuredContent, undefined);
   assert.match(textOf(result), /9Z/);
   assert.match(textOf(result), /6A, 6B, 7A, 7B, 8A, 8B/);
+});
+
+test('a class id over 20 characters is rejected by input validation without being echoed', async () => {
+  const longClassId = 'A'.repeat(21);
+  const result = await client.callTool({ name: 'get_timetable', arguments: { classId: longClassId, day: 'monday' } });
+  assert.equal(result.isError, true);
+  assert.match(textOf(result), /Input validation error/);
+  assert.equal(textOf(result).includes(longClassId), false);
 });
 
 test('an unknown day is a tool error listing the weekdays', async () => {

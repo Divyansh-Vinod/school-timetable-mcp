@@ -9,13 +9,10 @@ const PERIOD_RANGE_MESSAGE = `period must be a whole number from 1 to ${PERIOD_C
 
 const dayInput = z.enum(DAYS).describe('Weekday in lower case, for example "tuesday"');
 const periodInput = z
-  .number()
   .int(PERIOD_RANGE_MESSAGE)
   .min(1, PERIOD_RANGE_MESSAGE)
   .max(PERIOD_COUNT, PERIOD_RANGE_MESSAGE)
   .describe(`Period number, 1 to ${PERIOD_COUNT}`);
-
-const teacherOutput = z.object({ id: z.string(), name: z.string(), subject: z.string() });
 
 // Clients that ignore structuredContent still get the same JSON as text.
 function toToolResult<StructuredContent extends Record<string, unknown>>(structuredContent: StructuredContent) {
@@ -42,14 +39,14 @@ export function createServer(): McpServer {
       title: 'Get a class timetable',
       description: "Get one class's lessons for one weekday: each period's subject and teacher.",
       inputSchema: {
-        classId: z.string().describe('Class id such as "8B"; case and surrounding spaces are ignored'),
+        classId: z.string().max(20).describe('Class id such as "8B"; case and surrounding spaces are ignored'),
         day: dayInput,
       },
       outputSchema: {
         classId: z.string(),
         day: z.enum(DAYS),
         periods: z.array(
-          z.object({ period: z.number(), subject: z.string(), teacherId: z.string(), teacherName: z.string() }),
+          z.object({ period: z.int(), subject: z.string(), teacherId: z.string(), teacherName: z.string() }),
         ),
       },
       annotations: { readOnlyHint: true },
@@ -77,10 +74,19 @@ export function createServer(): McpServer {
       title: 'Find free teachers',
       description: 'Find the teachers who have no lesson in a given period on a given weekday.',
       inputSchema: { day: dayInput, period: periodInput },
-      outputSchema: { day: z.enum(DAYS), period: z.number(), teachers: z.array(teacherOutput) },
+      outputSchema: {
+        day: z.enum(DAYS),
+        period: z.int(),
+        teachers: z.array(z.object({ id: z.string(), name: z.string(), subject: z.string() })),
+      },
       annotations: { readOnlyHint: true },
     },
-    async ({ day, period }) => toToolResult({ day, period, teachers: findFreeTeachers(school, day, period) }),
+    async ({ day, period }) =>
+      toToolResult({
+        day,
+        period,
+        teachers: findFreeTeachers(school, day, period).map(({ id, name, subject }) => ({ id, name, subject })),
+      }),
   );
 
   return server;

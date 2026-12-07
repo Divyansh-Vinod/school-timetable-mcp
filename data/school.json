@@ -1,0 +1,286 @@
+{
+  "teachers": [
+    { "id": "T01", "name": "Meera Iyer", "subject": "Maths" },
+    { "id": "T02", "name": "Rohan Verma", "subject": "Maths" },
+    { "id": "T03", "name": "Sarah Thomas", "subject": "English" },
+    { "id": "T04", "name": "Daniel Joseph", "subject": "English" },
+    { "id": "T05", "name": "Kavya Nair", "subject": "Science" },
+    { "id": "T06", "name": "Arjun Mehta", "subject": "Science" },
+    { "id": "T07", "name": "Neha Kulkarni", "subject": "Social Studies" },
+    { "id": "T08", "name": "Farah Siddiqui", "subject": "Hindi" },
+    { "id": "T09", "name": "Leela Das", "subject": "Computing" },
+    { "id": "T10", "name": "Vikram Sandhu", "subject": "Physical Education" }
+  ],
+  "classes": [
+    {
+      "id": "6A",
+      "timetable": {
+        "monday": [
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T05" }
+        ],
+        "tuesday": [
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Maths", "teacherId": "T01" }
+        ],
+        "wednesday": [
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Computing", "teacherId": "T09" }
+        ],
+        "thursday": [
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Physical Education", "teacherId": "T10" }
+        ],
+        "friday": [
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Science", "teacherId": "T05" }
+        ]
+      }
+    },
+    {
+      "id": "6B",
+      "timetable": {
+        "monday": [
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Hindi", "teacherId": "T08" }
+        ],
+        "tuesday": [
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Physical Education", "teacherId": "T10" }
+        ],
+        "wednesday": [
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" }
+        ],
+        "thursday": [
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Science", "teacherId": "T05" }
+        ],
+        "friday": [
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Social Studies", "teacherId": "T07" }
+        ]
+      }
+    },
+    {
+      "id": "7A",
+      "timetable": {
+        "monday": [
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Social Studies", "teacherId": "T07" }
+        ],
+        "tuesday": [
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Social Studies", "teacherId": "T07" }
+        ],
+        "wednesday": [
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Physical Education", "teacherId": "T10" }
+        ],
+        "thursday": [
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Social Studies", "teacherId": "T07" }
+        ],
+        "friday": [
+          { "subject": "English", "teacherId": "T03" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T05" },
+          { "subject": "Maths", "teacherId": "T01" },
+          { "subject": "English", "teacherId": "T03" }
+        ]
+      }
+    },
+    {
+      "id": "7B",
+      "timetable": {
+        "monday": [
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Science", "teacherId": "T06" }
+        ],
+        "tuesday": [
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T04" }
+        ],
+        "wednesday": [
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "Social Studies", "teacherId": "T07" }
+        ],
+        "thursday": [
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Hindi", "teacherId": "T08" }
+        ],
+        "friday": [
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Computing", "teacherId": "T09" }
+        ]
+      }
+    },
+    {
+      "id": "8A",
+      "timetable": {
+        "monday": [
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Computing", "teacherId": "T09" }
+        ],
+        "tuesday": [
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Hindi", "teacherId": "T08" }
+        ],
+        "wednesday": [
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Hindi", "teacherId": "T08" }
+        ],
+        "thursday": [
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T06" }
+        ],
+        "friday": [
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Computing", "teacherId": "T09" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Hindi", "teacherId": "T08" }
+        ]
+      }
+    },
+    {
+      "id": "8B",
+      "timetable": {
+        "monday": [
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "English", "teacherId": "T04" }
+        ],
+        "tuesday": [
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Computing", "teacherId": "T09" }
+        ],
+        "wednesday": [
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Maths", "teacherId": "T02" }
+        ],
+        "thursday": [
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Science", "teacherId": "T06" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Computing", "teacherId": "T09" }
+        ],
+        "friday": [
+          { "subject": "Maths", "teacherId": "T02" },
+          { "subject": "English", "teacherId": "T04" },
+          { "subject": "Social Studies", "teacherId": "T07" },
+          { "subject": "Hindi", "teacherId": "T08" },
+          { "subject": "Physical Education", "teacherId": "T10" },
+          { "subject": "Science", "teacherId": "T06" }
+        ]
+      }
+    }
+  ]
+}

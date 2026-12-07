@@ -60,6 +60,8 @@ Or to Claude Desktop, in `claude_desktop_config.json`, then restart Claude Deskt
 }
 ```
 
+If Node comes from nvm (Node Version Manager), Claude Desktop may fail to start the server with `spawn node ENOENT`, because it doesn't load your shell's setup. Set `"command"` to the full path that `which node` prints, such as `/Users/you/.nvm/versions/node/v24.14.0/bin/node`.
+
 ## Run it remotely (HTTP)
 
 The HTTP endpoint is a stateless Streamable HTTP endpoint at `POST /mcp`: each request gets a fresh server and transport, so it scales horizontally with no session store. With a valid key, `GET` and `DELETE` on `/mcp` answer 405.

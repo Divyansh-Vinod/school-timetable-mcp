@@ -39,6 +39,8 @@ npx @modelcontextprotocol/inspector --cli node dist/stdio.js --method tools/call
 npx @modelcontextprotocol/inspector node dist/stdio.js   # web UI
 ```
 
+The Inspector (2.18.0) declares Node `^22.23.4 || ^24.22.1 || >=26.12.1`, so on Node versions outside that range, such as 24.14, `npx` may print an engine warning for it.
+
 Connect it to Claude Code, using the absolute path to your clone:
 
 ```bash
@@ -87,7 +89,7 @@ Or call it from the Inspector:
 npx @modelcontextprotocol/inspector --cli http://127.0.0.1:3000/mcp --header "Authorization: Bearer $MCP_API_KEY" --method tools/list
 ```
 
-To serve it on the internet, put it behind HTTPS, since the key travels in a header.
+To serve it on the internet, put it behind HTTPS, since the key travels in a header. Under the default `HOST`, a reverse proxy on the same machine that forwards the public `Host` header (such as nginx's `proxy_set_header Host $host`) gets `403` from the Host check. Either set `HOST` to a non-loopback address, which turns the Host check off and leaves the API key as the guard, or have the proxy send `Host: localhost`.
 
 ## Tests
 

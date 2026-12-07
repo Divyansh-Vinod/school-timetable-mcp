@@ -2,7 +2,7 @@
 
 An MCP (Model Context Protocol) server that lets Claude answer questions about a made-up school's timetable, such as "Which teachers are free in period 3 on Tuesday?"
 
-<!-- GIF placeholder: a recording of Claude answering the example prompts below through the tools goes here. -->
+![Claude Code answering timetable questions through the server's tools](docs/demo.gif)
 
 All data is made up: six classes (6A, 6B, 7A, 7B, 8A, 8B), ten teachers, and six periods a day from Monday to Friday, in [`data/school.json`](data/school.json).
 

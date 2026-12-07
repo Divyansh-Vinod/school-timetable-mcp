@@ -1,9 +1,10 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { createHttpApp } from '../src/http.ts';
@@ -129,13 +130,31 @@ test('a body over 100 KB gets 413 with a JSON-RPC error', async () => {
   });
 });
 
-test('the HTTP entry point refuses to start without MCP_API_KEY', () => {
+const HTTP_ENTRY_PATH = fileURLToPath(new URL('../src/http.ts', import.meta.url));
+
+test('the HTTP entry point refuses to start without an MCP_API_KEY of at least 32 characters', () => {
   const { MCP_API_KEY: _omitted, ...envWithoutKey } = process.env;
-  const result = spawnSync(process.execPath, [new URL('../src/http.ts', import.meta.url).pathname], {
-    env: { ...envWithoutKey, PORT: '0' },
-    encoding: 'utf8',
-    timeout: 10_000,
+  const cases: Record<string, Record<string, string>> = {
+    unset: {},
+    '31 characters': { MCP_API_KEY: 'k'.repeat(31) },
+    'spaces only': { MCP_API_KEY: ' '.repeat(40) },
+  };
+  for (const [name, keyEnv] of Object.entries(cases)) {
+    const result = spawnSync(process.execPath, [HTTP_ENTRY_PATH], {
+      env: { ...envWithoutKey, ...keyEnv, PORT: '0' },
+      encoding: 'utf8',
+      timeout: 10_000,
+    });
+    assert.equal(result.status, 1, name);
+    assert.match(result.stderr, /MCP_API_KEY must be at least 32 characters/, name);
+  }
+});
+
+test('the HTTP entry point starts with a 32-character MCP_API_KEY', { timeout: 10_000 }, async () => {
+  const child = spawn(process.execPath, [HTTP_ENTRY_PATH], {
+    env: { ...process.env, MCP_API_KEY: 'k'.repeat(32), HOST: '127.0.0.1', PORT: '0' },
   });
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /MCP_API_KEY/);
+  const [output] = await Promise.race([once(child.stdout, 'data'), once(child, 'exit')]);
+  child.kill();
+  assert.match(String(output), /listening/);
 });

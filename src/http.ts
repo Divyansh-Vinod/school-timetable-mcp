@@ -5,6 +5,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { createServer } from './server.ts';
 
 const BEARER_PATTERN = /^Bearer (.+)$/i;
+const MIN_API_KEY_LENGTH = 32;
 
 const sha256 = (value: string): Buffer => createHash('sha256').update(value).digest();
 
@@ -78,8 +79,10 @@ export function createHttpApp({ apiKey, host }: { apiKey: string; host: string }
 
 if (import.meta.main) {
   const apiKey = process.env.MCP_API_KEY;
-  if (!apiKey) {
-    console.error('MCP_API_KEY is not set. Set it to the key clients must send as "Authorization: Bearer <key>".');
+  if (!apiKey || apiKey.trim().length < MIN_API_KEY_LENGTH) {
+    console.error(
+      `MCP_API_KEY must be at least ${MIN_API_KEY_LENGTH} characters, not counting surrounding spaces. Set it to the key clients must send as "Authorization: Bearer <key>".`,
+    );
     process.exit(1);
   }
   const host = process.env.HOST ?? '127.0.0.1';

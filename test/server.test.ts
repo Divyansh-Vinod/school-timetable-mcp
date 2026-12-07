@@ -80,6 +80,12 @@ test('an unknown class is a tool error listing the valid classes', async () => {
   assert.match(textOf(result), /6A, 6B, 7A, 7B, 8A, 8B/);
 });
 
+test('a 20-character class id passes input validation and gets the unknown-class error', async () => {
+  const result = await client.callTool({ name: 'get_timetable', arguments: { classId: 'A'.repeat(20), day: 'monday' } });
+  assert.equal(result.isError, true);
+  assert.match(textOf(result), /Unknown class/);
+});
+
 test('a class id over 20 characters is rejected by input validation without being echoed', async () => {
   const longClassId = 'A'.repeat(21);
   const result = await client.callTool({ name: 'get_timetable', arguments: { classId: longClassId, day: 'monday' } });

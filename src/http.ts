@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import type { Express, RequestHandler } from 'express';
+import type { ErrorRequestHandler, Express, RequestHandler } from 'express';
 import { createMcpExpressApp } from '@modelcontextprotocol/sdk/server/express.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { createServer } from './server.ts';
@@ -50,12 +50,29 @@ const rejectMethod: RequestHandler = (_req, res) => {
     .json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
 };
 
+// express.json() runs before the key check, so its errors must not reach Express's default handler, which sends the stack trace.
+const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error.type === 'entity.parse.failed') {
+    res.status(400).json({ jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null });
+    return;
+  }
+  if (error.status >= 400 && error.status < 500) {
+    res
+      .status(error.status)
+      .json({ jsonrpc: '2.0', error: { code: -32000, message: 'Request body could not be read.' }, id: null });
+    return;
+  }
+  console.error('Error handling HTTP request:', error);
+  res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal server error' }, id: null });
+};
+
 export function createHttpApp({ apiKey, host }: { apiKey: string; host: string }): Express {
   const app = createMcpExpressApp({ host });
   app.use(requireApiKey(apiKey));
   app.post('/mcp', handleMcpPost);
   app.get('/mcp', rejectMethod);
   app.delete('/mcp', rejectMethod);
+  app.use(handleError);
   return app;
 }
 

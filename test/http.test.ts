@@ -30,12 +30,16 @@ const initializeRequest = {
   params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'raw-fetch', version: '1.0.0' } },
 };
 
-function postInitialize(headers: Record<string, string>): Promise<Response> {
+function postBody(body: string, headers: Record<string, string>): Promise<Response> {
   return fetch(mcpUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers },
-    body: JSON.stringify(initializeRequest),
+    body,
   });
+}
+
+function postInitialize(headers: Record<string, string>): Promise<Response> {
+  return postBody(JSON.stringify(initializeRequest), headers);
 }
 
 test('an SDK client with the right key lists the three tools', async () => {
@@ -79,6 +83,34 @@ test('GET and DELETE on /mcp get 405', async () => {
     assert.equal(response.headers.get('allow'), 'POST', method);
     await response.body?.cancel();
   }
+});
+
+test('malformed JSON gets a JSON-RPC parse error, with or without a key', async () => {
+  const cases: Record<string, Record<string, string>> = {
+    'no key': {},
+    'right key': { Authorization: `Bearer ${API_KEY}` },
+  };
+  for (const [name, headers] of Object.entries(cases)) {
+    const response = await postBody('{bad', headers);
+    assert.equal(response.status, 400, name);
+    assert.match(response.headers.get('content-type') ?? '', /^application\/json/, name);
+    assert.deepEqual(
+      await response.json(),
+      { jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null },
+      name,
+    );
+  }
+});
+
+test('a body over 100 KB gets 413 with a JSON-RPC error', async () => {
+  const response = await postBody(JSON.stringify({ padding: 'a'.repeat(200_000) }), {});
+  assert.equal(response.status, 413);
+  assert.match(response.headers.get('content-type') ?? '', /^application\/json/);
+  assert.deepEqual(await response.json(), {
+    jsonrpc: '2.0',
+    error: { code: -32000, message: 'Request body could not be read.' },
+    id: null,
+  });
 });
 
 test('the HTTP entry point refuses to start without MCP_API_KEY', () => {

@@ -2,7 +2,7 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import type { Server } from 'node:http';
+import { request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -58,6 +58,7 @@ test('the right key gets 200, with the auth scheme in any case', async () => {
   for (const scheme of ['Bearer', 'bearer']) {
     const response = await postInitialize({ Authorization: `${scheme} ${API_KEY}` });
     assert.equal(response.status, 200, scheme);
+    assert.equal(response.headers.get('x-powered-by'), null, scheme);
     await response.body?.cancel();
   }
 });
@@ -78,6 +79,18 @@ test('a missing, malformed or wrong key gets 401 with WWW-Authenticate: Bearer',
     assert.equal(response.headers.get('www-authenticate'), 'Bearer', name);
     assert.deepEqual(await response.json(), unauthorizedBody, name);
   }
+});
+
+test('a foreign Host header gets 403 even with the right key', async () => {
+  // fetch cannot override Host, so this uses node:http directly.
+  const hostRequest = request(mcpUrl, {
+    method: 'POST',
+    headers: { Host: 'evil.example', Authorization: `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },
+  });
+  hostRequest.end(JSON.stringify(initializeRequest));
+  const [response] = await once(hostRequest, 'response');
+  response.resume();
+  assert.equal(response.statusCode, 403);
 });
 
 test('GET and DELETE on /mcp without a key get 401', async () => {
@@ -150,11 +163,11 @@ test('the HTTP entry point refuses to start without an MCP_API_KEY of at least 3
   }
 });
 
-test('the HTTP entry point starts with a 32-character MCP_API_KEY', { timeout: 10_000 }, async () => {
+test('the HTTP entry point starts with a 32-character MCP_API_KEY, on 127.0.0.1 when HOST is empty', { timeout: 10_000 }, async () => {
   const child = spawn(process.execPath, [HTTP_ENTRY_PATH], {
-    env: { ...process.env, MCP_API_KEY: 'k'.repeat(32), HOST: '127.0.0.1', PORT: '0' },
+    env: { ...process.env, MCP_API_KEY: 'k'.repeat(32), HOST: '', PORT: '0' },
   });
   const [output] = await Promise.race([once(child.stdout, 'data'), once(child, 'exit')]);
   child.kill();
-  assert.match(String(output), /listening/);
+  assert.match(String(output), /listening on http:\/\/127\.0\.0\.1:/);
 });

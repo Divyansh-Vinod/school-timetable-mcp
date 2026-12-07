@@ -69,6 +69,7 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
 
 export function createHttpApp({ apiKey, host }: { apiKey: string; host: string }): Express {
   const app = createMcpExpressApp({ host });
+  app.disable('x-powered-by');
   app.use(requireApiKey(apiKey));
   app.post('/mcp', handleMcpPost);
   app.get('/mcp', rejectMethod);
@@ -85,7 +86,7 @@ if (import.meta.main) {
     );
     process.exit(1);
   }
-  const host = process.env.HOST ?? '127.0.0.1';
+  const host = process.env.HOST || '127.0.0.1';
   const port = Number(process.env.PORT ?? 3000);
   createHttpApp({ apiKey, host }).listen(port, host, (error) => {
     if (error) {

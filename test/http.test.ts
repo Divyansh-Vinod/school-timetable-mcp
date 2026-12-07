@@ -115,7 +115,8 @@ test('GET and DELETE on /mcp with the right key get 405', async () => {
   }
 });
 
-test('malformed JSON gets a JSON-RPC parse error, with or without a key', async () => {
+test('malformed JSON gets a JSON-RPC parse error, with or without a key, and logs nothing', async (t) => {
+  const consoleError = t.mock.method(console, 'error', () => {});
   const cases: Record<string, Record<string, string>> = {
     'no key': {},
     'right key': { Authorization: `Bearer ${API_KEY}` },
@@ -130,12 +131,25 @@ test('malformed JSON gets a JSON-RPC parse error, with or without a key', async 
       name,
     );
   }
+  assert.equal(consoleError.mock.callCount(), 0);
 });
 
-test('a body over 100 KB gets 413 with a JSON-RPC error', async () => {
+test('a body over 100 KB gets 413 with a JSON-RPC error and logs nothing', async (t) => {
+  const consoleError = t.mock.method(console, 'error', () => {});
   const response = await postBody(JSON.stringify({ padding: 'a'.repeat(200_000) }), {});
   assert.equal(response.status, 413);
   assert.match(response.headers.get('content-type') ?? '', /^application\/json/);
+  assert.deepEqual(await response.json(), {
+    jsonrpc: '2.0',
+    error: { code: -32000, message: 'Request body could not be read.' },
+    id: null,
+  });
+  assert.equal(consoleError.mock.callCount(), 0);
+});
+
+test('an unsupported body charset gets 415 with a JSON-RPC error', async () => {
+  const response = await postBody('{}', { 'Content-Type': 'application/json; charset=iso-8859-1' });
+  assert.equal(response.status, 415);
   assert.deepEqual(await response.json(), {
     jsonrpc: '2.0',
     error: { code: -32000, message: 'Request body could not be read.' },

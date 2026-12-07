@@ -151,6 +151,8 @@ test('the HTTP entry point refuses to start without an MCP_API_KEY of at least 3
     unset: {},
     '31 characters': { MCP_API_KEY: 'k'.repeat(31) },
     'spaces only': { MCP_API_KEY: ' '.repeat(40) },
+    'trailing space': { MCP_API_KEY: `${'k'.repeat(32)} ` },
+    'leading space': { MCP_API_KEY: ` ${'k'.repeat(32)}` },
   };
   for (const [name, keyEnv] of Object.entries(cases)) {
     const result = spawnSync(process.execPath, [HTTP_ENTRY_PATH], {

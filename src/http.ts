@@ -80,9 +80,10 @@ export function createHttpApp({ apiKey, host }: { apiKey: string; host: string }
 
 if (import.meta.main) {
   const apiKey = process.env.MCP_API_KEY;
-  if (!apiKey || apiKey.trim().length < MIN_API_KEY_LENGTH) {
+  // Node strips surrounding whitespace from header values, so a key with it could never match.
+  if (!apiKey || apiKey !== apiKey.trim() || apiKey.length < MIN_API_KEY_LENGTH) {
     console.error(
-      `MCP_API_KEY must be at least ${MIN_API_KEY_LENGTH} characters, not counting surrounding spaces. Set it to the key clients must send as "Authorization: Bearer <key>".`,
+      `MCP_API_KEY must be at least ${MIN_API_KEY_LENGTH} characters, with no leading or trailing spaces. Set it to the key clients must send as "Authorization: Bearer <key>".`,
     );
     process.exit(1);
   }
